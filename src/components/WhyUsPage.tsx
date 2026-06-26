@@ -6,6 +6,7 @@ import ParticleTransition from './transitions/ParticleTransition';
 import MotionIndicator from './transitions/MotionIndicator';
 import LightStreak from './transitions/LightStreak';
 import BlurToClear from './transitions/BlurToClear';
+import AmbientBackground from './AmbientBackground';
 
 export default function WhyUsPage() {
   const navigate = useNavigate();
@@ -107,7 +108,8 @@ export default function WhyUsPage() {
   ];
 
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-purple-900/20 pointer-events-none"></div>

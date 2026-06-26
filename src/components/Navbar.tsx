@@ -1,9 +1,9 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { navigateToSection } from '../utils/smoothScroll';
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const NAVBAR_HEIGHT = 72; // px
 
   // Handle navigation to specific sections
@@ -14,6 +14,14 @@ export default function Navbar() {
     }
   };
 
+  // Handle Home navigation with scroll to top
+  const handleHome = () => {
+    navigate('/');
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 100);
+  };
+
   return (
     <nav
       className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-dark-950/80 border-b border-dark-800/60 shadow-lg transition-all duration-300"
@@ -21,12 +29,23 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-18">
         {/* Logo - Home Navigation */}
-        <Link to="/" className="text-2xl font-bold text-white tracking-tight hover:text-blue-400 transition-colors">
+        <button
+          onClick={handleHome}
+          className="text-2xl font-bold text-white tracking-tight hover:text-blue-400 transition-colors bg-none border-none cursor-pointer"
+        >
           Wise Tech
-        </Link>
+        </button>
 
         {/* Nav Links - Minimal and Premium */}
         <div className="flex gap-8 items-center">
+          {/* Home */}
+          <button
+            onClick={handleHome}
+            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
+          >
+            Home
+          </button>
+
           {/* Services */}
           <button
             onClick={() => handleNavigation('/services', 'services-list')}
@@ -59,18 +78,17 @@ export default function Navbar() {
             Testimonials
           </button>
 
-          {/* WhatsApp Icon Button */}
+          {/* Contact */}
           <button
-            onClick={() => handleNavigation('/start-project', 'whatsapp-contact')}
-            className="flex items-center justify-center w-10 h-10 rounded-full bg-green-500/20 hover:bg-green-500/40 text-green-400 hover:text-green-300 transition-all duration-300"
-            aria-label="Chat on WhatsApp"
+            onClick={() => navigate('/contact')}
+            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
           >
-            <MessageCircle size={20} />
+            Contact
           </button>
 
           {/* Get Started CTA */}
           <button
-            onClick={() => handleNavigation('/start-project', 'project-form')}
+            onClick={() => navigate('/contact')}
             className="btn-primary px-5 py-2 rounded-lg text-white font-semibold ml-2 transition-all hover:scale-105"
           >
             Get Started

@@ -10,6 +10,7 @@ import CinematicTransitionEnhanced from './transitions/CinematicTransitionEnhanc
 import GlowDivider from './transitions/GlowDivider';
 import LightStreak from './transitions/LightStreak';
 import BlurToClear from './transitions/BlurToClear';
+import AmbientBackground from './AmbientBackground';
 
 export default function TestimonialsPage() {
   // Handle hash-based scrolling for section targeting
@@ -26,7 +27,8 @@ export default function TestimonialsPage() {
     }
   }, []);
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       <TestimonialHero />
       
       {/* Transition: Hero to Featured Testimonials */}

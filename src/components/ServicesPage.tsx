@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GlowDivider from './transitions/GlowDivider';
 import ParticleTransition from './transitions/ParticleTransition';
+import AmbientBackground from './AmbientBackground';
 
 export default function ServicesPage() {
   const navigate = useNavigate();
@@ -120,7 +121,8 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       {/* Page Header */}
       <section className="relative min-h-[50vh] flex items-center justify-center pt-32 pb-20 overflow-hidden">
         {/* Background Elements */}
@@ -241,7 +243,7 @@ export default function ServicesPage() {
 
                     {/* CTA Button */}
                     <button
-                      onClick={() => navigate('/start-project#project-form')}
+                      onClick={() => navigate('/contact')}
                       className="btn-primary inline-flex items-center gap-2 group"
                     >
                       Get Started
@@ -307,7 +309,7 @@ export default function ServicesPage() {
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button 
-                  onClick={() => navigate('/start-project#project-form')}
+                  onClick={() => navigate('/contact')}
                   className="btn-primary inline-flex items-center justify-center gap-2 group"
                 >
                   Contact Us Today

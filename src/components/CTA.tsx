@@ -7,7 +7,7 @@ export default function CTA() {
   const navigate = useNavigate();
 
   const handleGetConsultation = () => {
-    navigate('/start-project');
+    navigate('/contact');
     setTimeout(() => scrollToSectionById('project-form'), 100);
   };
 

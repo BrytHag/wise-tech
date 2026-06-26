@@ -11,6 +11,7 @@ import ParticleTransition from './transitions/ParticleTransition';
 import MotionIndicator from './transitions/MotionIndicator';
 import BlurToClear from './transitions/BlurToClear';
 import LightStreak from './transitions/LightStreak';
+import AmbientBackground from './AmbientBackground';
 
 export default function StartProject() {
   useEffect(() => {
@@ -28,7 +29,8 @@ export default function StartProject() {
   }, []);
 
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       {/* Hero Section */}
       <ProjectHero />
       

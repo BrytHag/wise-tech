@@ -7,12 +7,14 @@ import Portfolio from './components/Portfolio';
 import Testimonials from './components/Testimonials';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
+import AmbientBackground from './components/AmbientBackground';
 
 import ServicesPage from './components/ServicesPage';
 import WhyUsPage from './components/WhyUsPage';
 import PortfolioPage from './components/PortfolioPage';
 import TestimonialsPage from './components/TestimonialsPage';
 import StartProject from './components/StartProject';
+import ContactPage from './components/ContactPage';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -38,7 +40,8 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       <Hero />
       <Services />
       <WhyChooseUs />
@@ -63,6 +66,7 @@ function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/testimonials" element={<TestimonialsPage />} />
             <Route path="/start-project" element={<StartProject />} />
+            <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </main>
 

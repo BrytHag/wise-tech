@@ -10,6 +10,7 @@ import ParticleTransition from './transitions/ParticleTransition';
 import MotionIndicator from './transitions/MotionIndicator';
 import SectionOverlap from './transitions/SectionOverlap';
 import BlurToClear from './transitions/BlurToClear';
+import AmbientBackground from './AmbientBackground';
 
 export default function PortfolioPage() {
   // Handle hash-based scrolling for section targeting
@@ -26,7 +27,8 @@ export default function PortfolioPage() {
     }
   }, []);
   return (
-    <div className="bg-dark-950 text-white">
+    <div className="bg-dark-950 text-white relative">
+      <AmbientBackground intensity="subtle" />
       <PortfolioHero />
       
       {/* Transition: Hero to Featured Projects */}

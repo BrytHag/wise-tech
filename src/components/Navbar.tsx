@@ -1,99 +1,113 @@
-import { useNavigate } from 'react-router-dom';
-import { navigateToSection } from '../utils/smoothScroll';
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
-  const navigate = useNavigate();
-  const NAVBAR_HEIGHT = 72; // px
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
-  // Handle navigation to specific sections
-  const handleNavigation = (path: string, sectionId: string) => {
-    navigate(path);
-    if (sectionId) {
-      navigateToSection(sectionId);
-    }
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
 
-  // Handle Home navigation with scroll to top
-  const handleHome = () => {
-    navigate('/');
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 100);
-  };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/#services" },
+    { name: "Why Us", href: "/#why-us" },
+    { name: "Portfolio", href: "/portfolio" },
+    { name: "Testimonials", href: "/#testimonials" },
+    { name: "Contact", href: "/#contact" },
+  ];
 
   return (
-    <nav
-      className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-dark-950/80 border-b border-dark-800/60 shadow-lg transition-all duration-300"
-      style={{ height: NAVBAR_HEIGHT }}
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-dark-950/95 backdrop-blur-lg border-b border-dark-800"
+          : "bg-transparent"
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-18">
-        {/* Logo - Home Navigation */}
-        <button
-          onClick={handleHome}
-          className="text-2xl font-bold text-white tracking-tight hover:text-blue-400 transition-colors bg-none border-none cursor-pointer"
-        >
-          Wise Tech
-        </button>
-
-        {/* Nav Links - Minimal and Premium */}
-        <div className="flex gap-8 items-center">
-          {/* Home */}
-          <button
-            onClick={handleHome}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="h-20 flex items-center justify-between">
+          {/* Logo */}
+          <Link
+            to="/"
+            className="text-3xl font-bold text-white leading-none"
           >
-            Home
-          </button>
+            Wise
+            <span className="block text-blue-500">Tech</span>
+          </Link>
 
-          {/* Services */}
-          <button
-            onClick={() => handleNavigation('/services', 'services-list')}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
-          >
-            Services
-          </button>
+          {/* Desktop Navigation */}
+         <nav className="flex items-center gap-8">
+            {navLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
 
-          {/* Why Us */}
-          <button
-            onClick={() => handleNavigation('/why-us', 'why-choose-section')}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
-          >
-            Why Us
-          </button>
+          {/* Desktop CTA */}
+          <div className="hidden lg:block">
+            <a
+              href="/#contact"
+              className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+            >
+              Get Started
+            </a>
+          </div>
 
-          {/* Portfolio */}
+          {/* Mobile Menu Button */}
           <button
-            onClick={() => handleNavigation('/portfolio', 'featured-projects')}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden text-white"
           >
-            Portfolio
-          </button>
-
-          {/* Testimonials */}
-          <button
-            onClick={() => handleNavigation('/testimonials', 'featured-testimonials')}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
-          >
-            Testimonials
-          </button>
-
-          {/* Contact */}
-          <button
-            onClick={() => navigate('/contact')}
-            className="nav-link text-gray-300 hover:text-blue-400 transition-colors font-medium"
-          >
-            Contact
-          </button>
-
-          {/* Get Started CTA */}
-          <button
-            onClick={() => navigate('/contact')}
-            className="btn-primary px-5 py-2 rounded-lg text-white font-semibold ml-2 transition-all hover:scale-105"
-          >
-            Get Started
+            {isOpen ? <X size={30} /> : <Menu size={30} />}
           </button>
         </div>
+
+        {/* Mobile Menu */}
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-300 ${
+            isOpen ? "max-h-screen pb-6" : "max-h-0"
+          }`}
+        >
+          <div className="bg-dark-900 rounded-2xl border border-dark-700 mt-2 p-6 space-y-5">
+            {navLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
+              >
+                {item.name}
+              </a>
+            ))}
+
+            <a
+              href="/#contact"
+              onClick={() => setIsOpen(false)}
+              className="block w-full text-center mt-4 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+            >
+              Get Started
+            </a>
+          </div>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }

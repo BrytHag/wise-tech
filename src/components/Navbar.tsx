@@ -1,9 +1,8 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { navigateToSection } from '../utils/smoothScroll';
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const location = useLocation();
   const NAVBAR_HEIGHT = 72; // px
 
   // Handle navigation to specific sections

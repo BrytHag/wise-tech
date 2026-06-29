@@ -1,13 +1,10 @@
 import { ArrowRight, MessageSquare, Zap } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 
 export default function PortfolioCTA() {
 
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
   return (
     <section id="cta" className="relative py-20 md:py-32 overflow-hidden">
       {/* Background Elements */}

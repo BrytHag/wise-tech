@@ -83,7 +83,7 @@ export default function WhatsAppCTA() {
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-green-400 via-transparent to-transparent opacity-0 group-hover/btn:opacity-30 transition-opacity duration-300"></span>
                 <span className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366]/95">
-                  <BrandWhatsapp size={18} className="text-white" />
+                  <MessageCircle size={18} className="text-white" />
                 </span>
                 <span className="relative z-10 text-base md:text-lg">Start Chat</span>
                 <ArrowRight size={20} className="relative z-10 group-hover/btn:translate-x-1 transition-transform duration-300" />

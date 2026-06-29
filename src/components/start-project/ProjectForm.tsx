@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, Send, CheckCircle, AlertCircle, Check } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle, AlertCircle } from 'lucide-react';
 
 export default function ProjectForm() {
   const [formData, setFormData] = useState({
@@ -15,7 +15,6 @@ export default function ProjectForm() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [focusedField, setFocusedField] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 

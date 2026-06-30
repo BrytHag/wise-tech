@@ -39,6 +39,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="h-20 flex items-center justify-between">
+
           {/* Logo */}
           <Link
             to="/"
@@ -49,7 +50,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-         <nav className="flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((item) => (
               <a
                 key={item.name}
@@ -74,40 +75,43 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden text-white"
+            className="lg:hidden text-white z-[60]"
           >
             {isOpen ? <X size={30} /> : <Menu size={30} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ${
-            isOpen ? "max-h-screen pb-6" : "max-h-0"
-          }`}
-        >
-          <div className="bg-dark-900 rounded-2xl border border-dark-700 mt-2 p-6 space-y-5">
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
-              >
-                {item.name}
-              </a>
-            ))}
-
-            <a
-              href="/#contact"
-              onClick={() => setIsOpen(false)}
-              className="block w-full text-center mt-4 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
-            >
-              Get Started
-            </a>
-          </div>
-        </div>
       </div>
+
+      {/* Mobile Menu */}
+{/* Mobile Menu */}
+<div
+  className={`lg:hidden fixed top-20 left-0 w-full h-[calc(100vh-80px)] overflow-y-auto bg-dark-950 border-t border-dark-800 shadow-xl z-50 transition-all duration-300 ${
+    isOpen ? "block" : "hidden"
+  }`}
+>
+  <div className="px-6 py-6 space-y-5">
+
+    {navLinks.map((item) => (
+      <a
+        key={item.name}
+        href={item.href}
+        onClick={() => setIsOpen(false)}
+        className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
+      >
+        {item.name}
+      </a>
+    ))}
+
+    <a
+      href="/#contact"
+      onClick={() => setIsOpen(false)}
+      className="block w-full text-center mt-4 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+    >
+      Get Started
+    </a>
+
+  </div>
+</div>
     </header>
   );
 }

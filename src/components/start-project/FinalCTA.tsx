@@ -1,6 +1,8 @@
 import { ArrowRight, Check } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function FinalCTA() {
+  const navigate = useNavigate();
   return (
     <section className="py-16 md:py-28 relative overflow-hidden">
       {/* Animated Background */}
@@ -40,24 +42,19 @@ export default function FinalCTA() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-12 animate-slide-up" style={{ animationDelay: '0.2s' }}>
             <button
-              onClick={() => {
-                const element = document.getElementById('project-form');
-                element?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => navigate('/contact#whatsapp-contact')}
               className="btn-primary flex items-center justify-center gap-2 group px-6 md:px-8 py-3 md:py-4 text-base md:text-lg font-semibold active:scale-95 touch-manipulation"
             >
               Start Your Project
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <a
-              href="https://wa.me/1234567890?text=Hi%20WISE%20TECH!%20I%20would%20like%20to%20book%20a%20consultation."
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => navigate('/contact#whatsapp-contact')}
               className="px-6 md:px-8 py-3 md:py-4 bg-transparent text-white border-2 border-blue-500 rounded-lg font-semibold transition-all duration-300 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/50 flex items-center justify-center gap-2 text-base md:text-lg active:scale-95 touch-manipulation"
             >
               Message on WhatsApp
-            </a>
+            </button>
           </div>
 
           {/* Email Signup CTA */}
@@ -89,10 +86,7 @@ export default function FinalCTA() {
           <p className="text-xs md:text-sm">
             Ready to transform your business? {' '}
             <button
-              onClick={() => {
-                const element = document.getElementById('project-form');
-                element?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => navigate('/contact#whatsapp-contact')}
               className="text-blue-400 hover:text-blue-300 font-semibold transition-colors"
             >
               Let's talk

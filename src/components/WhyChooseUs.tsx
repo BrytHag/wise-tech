@@ -1,7 +1,9 @@
 import { CheckCircle2, Award, Users, Zap } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import AmbientParticles from './transitions/AmbientParticles';
 
 export default function WhyChooseUs() {
+  const navigate = useNavigate();
   const reasons = [
     {
       icon: Award,
@@ -90,7 +92,7 @@ export default function WhyChooseUs() {
         {/* Bottom CTA */}
         <div className="mt-16 text-center animate-fade-in" style={{ animationDelay: '0.6s' }}>
           <p className="text-gray-400 mb-6">Ready to transform your digital presence?</p>
-          <button className="btn-primary">
+          <button onClick={() => navigate('/contact#whatsapp-contact')} className="btn-primary">
             Schedule a Free Consultation
           </button>
         </div>

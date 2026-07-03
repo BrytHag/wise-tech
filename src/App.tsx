@@ -34,9 +34,28 @@ function HomePage() {
       }
     };
 
-    window.addEventListener('scroll', toggleScrollTop);
+    const handleHashScroll = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
 
-    return () => window.removeEventListener('scroll', toggleScrollTop);
+      const targetId = hash.replace('#', '');
+      const targetElement = document.getElementById(targetId);
+
+      if (targetElement) {
+        setTimeout(() => {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      }
+    };
+
+    handleHashScroll();
+    window.addEventListener('scroll', toggleScrollTop);
+    window.addEventListener('hashchange', handleHashScroll);
+
+    return () => {
+      window.removeEventListener('scroll', toggleScrollTop);
+      window.removeEventListener('hashchange', handleHashScroll);
+    };
   }, []);
 
   return (

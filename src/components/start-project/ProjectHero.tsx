@@ -1,9 +1,11 @@
 import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function ProjectHero() {
+  const navigate = useNavigate();
+
   const scrollToForm = () => {
-    const element = document.getElementById('project-form');
-    element?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/contact#whatsapp-contact');
   };
 
   return (
@@ -50,7 +52,7 @@ export default function ProjectHero() {
             Start Your Project Now
             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </button>
-          <button className="px-6 md:px-8 py-3 md:py-4 bg-transparent text-white border-2 border-blue-500 rounded-lg font-semibold transition-all duration-300 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/50 flex items-center justify-center gap-2 text-base md:text-lg active:scale-95 touch-manipulation">
+          <button onClick={() => navigate('/contact#whatsapp-contact')} className="px-6 md:px-8 py-3 md:py-4 bg-transparent text-white border-2 border-blue-500 rounded-lg font-semibold transition-all duration-300 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/50 flex items-center justify-center gap-2 text-base md:text-lg active:scale-95 touch-manipulation">
             Book a Call
           </button>
         </div>

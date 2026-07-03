@@ -33,7 +33,7 @@ export default function Hero() {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-slide-up" style={{ animationDelay: '0.4s' }}>
           <button
-            onClick={() => navigate('/contact')}
+            onClick={() => navigate('/contact#whatsapp-contact')}
             className="btn-primary flex items-center justify-center gap-2 group"
           >
             Start Your Project

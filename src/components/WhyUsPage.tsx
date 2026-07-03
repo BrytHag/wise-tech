@@ -276,10 +276,7 @@ export default function WhyUsPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
-              onClick={() => {
-                const contactSection = document.getElementById('contact');
-                contactSection?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => navigate('/contact#whatsapp-contact')}
               className="btn-primary"
             >
               Contact Us Today <ArrowRight size={20} />

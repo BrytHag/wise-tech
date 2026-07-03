@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function TestimonialHero() {
+  const navigate = useNavigate();
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center pt-32 pb-20 overflow-hidden">
       {/* Animated Background */}
@@ -34,7 +36,7 @@ export default function TestimonialHero() {
             Read Success Stories
             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </button>
-          <button onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })} className="btn-secondary">
+          <button onClick={() => navigate('/contact#whatsapp-contact')} className="btn-secondary">
             Start Your Project
           </button>
         </div>

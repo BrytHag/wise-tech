@@ -243,7 +243,7 @@ export default function ServicesPage() {
 
                     {/* CTA Button */}
                     <button
-                      onClick={() => navigate('/contact')}
+                      onClick={() => navigate('/contact#whatsapp-contact')}
                       className="btn-primary inline-flex items-center gap-2 group"
                     >
                       Get Started
@@ -309,7 +309,7 @@ export default function ServicesPage() {
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button 
-                  onClick={() => navigate('/contact')}
+                  onClick={() => navigate('/contact#whatsapp-contact')}
                   className="btn-primary inline-flex items-center justify-center gap-2 group"
                 >
                   Contact Us Today

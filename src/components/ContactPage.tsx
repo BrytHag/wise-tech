@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Mail, ArrowRight, CheckCircle, ChevronDown } from 'lucide-react';
 import AmbientBackground from './AmbientBackground';
 import { GlowDivider, ParticleTransition, MotionIndicator, BlurToClear } from './transitions';
@@ -29,6 +30,7 @@ function AnimatedCounter({ end, duration = 2000 }: { end: number; duration?: num
 }
 
 export default function ContactPage() {
+  const location = useLocation();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -45,6 +47,19 @@ export default function ContactPage() {
     // Scroll to top on page load
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    const hash = location.hash.replace('#', '');
+    if (!hash) return;
+
+    const targetId = hash === 'email-contact' ? 'project-form' : hash;
+    const timeoutId = window.setTimeout(() => {
+      const element = document.getElementById(targetId);
+      element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [location.hash]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>

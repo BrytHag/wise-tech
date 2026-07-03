@@ -1,14 +1,12 @@
 import { ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { scrollToSectionById } from '../utils/smoothScroll';
 import AmbientParticles from './transitions/AmbientParticles';
 
 export default function CTA() {
   const navigate = useNavigate();
 
   const handleGetConsultation = () => {
-    navigate('/contact');
-    setTimeout(() => scrollToSectionById('project-form'), 100);
+    navigate('/contact#whatsapp-contact');
   };
 
   return (

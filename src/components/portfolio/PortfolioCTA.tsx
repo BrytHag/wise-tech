@@ -1,6 +1,8 @@
 import { ArrowRight, MessageSquare, Zap } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export default function PortfolioCTA() {
+  const navigate = useNavigate();
 
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -58,10 +60,7 @@ const scrollToTop = () => {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
-                onClick={() => {
-                  const element = document.getElementById('contact');
-                  element?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => navigate('/contact#whatsapp-contact')}
                 className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-full font-semibold transition-all duration-300 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 group flex items-center justify-center gap-2"
               >
                 <MessageSquare size={20} />

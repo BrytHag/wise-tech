@@ -23,10 +23,10 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/#services" },
-    { name: "Why Us", href: "/#why-us" },
+    { name: "Why Us", href: "/why-us" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Testimonials", href: "/#testimonials" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
@@ -51,25 +51,37 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navLinks.map((item) => {
+              const isSectionLink = item.href.startsWith('/#');
+
+              return isSectionLink ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden lg:block">
-            <a
-              href="/#contact"
+            <Link
+              to="/contact#whatsapp-contact"
               className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
             >
               Get Started
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -91,24 +103,37 @@ export default function Navbar() {
 >
   <div className="px-6 py-6 space-y-5">
 
-    {navLinks.map((item) => (
-      <a
-        key={item.name}
-        href={item.href}
-        onClick={() => setIsOpen(false)}
-        className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
-      >
-        {item.name}
-      </a>
-    ))}
+    {navLinks.map((item) => {
+      const isSectionLink = item.href.startsWith('/#');
 
-    <a
-      href="/#contact"
+      return isSectionLink ? (
+        <a
+          key={item.name}
+          href={item.href}
+          onClick={() => setIsOpen(false)}
+          className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
+        >
+          {item.name}
+        </a>
+      ) : (
+        <Link
+          key={item.name}
+          to={item.href}
+          onClick={() => setIsOpen(false)}
+          className="block text-lg text-gray-300 hover:text-blue-400 transition-colors duration-300"
+        >
+          {item.name}
+        </Link>
+      );
+    })}
+
+    <Link
+      to="/contact#whatsapp-contact"
       onClick={() => setIsOpen(false)}
       className="block w-full text-center mt-4 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
     >
       Get Started
-    </a>
+    </Link>
 
   </div>
 </div>
